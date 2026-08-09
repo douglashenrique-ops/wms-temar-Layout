@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL")
+}
+
+model Position {
+  id        String  @id @default(cuid())
+  code      String  @unique           // PA001, PK016, TC01...
+  zone      String                    // ARMAZÉM, PICKING, DOCA, PARQUE, RETRABALHO
+  row       Int                       // Coordenada linha (Excel)
+  col       Int                       // Coordenada coluna (Excel)
+  packaging String                    // PET, LATA, LN, VASILHAME, PET-ESP...
+  capacity  Int     @default(0)       // Capacidade em paletes
+
+  // Alocação atual
+  productId String?
+  product   Product?   @relation(fields: [productId], references: [id])
+  qty       Int        @default(0)
+  status    String     @default("livre") // livre | ocupado | bloqueado
+  obs       String?
+
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  movements Movement[]
+}
+
+model Product {
+  id        String  @id @default(cuid())
+  sku       String  @unique
+  name      String
+  packaging String  // PET, LATA, LN, HGA...
+  type      String  // CERVEJA, REFRIGERANTE, ÁGUA, SUCO, ENERGÉTICO...
+
+  positions Position[]
+  movements Movement[]
+}
+
+model Movement {
+  id         String   @id @default(cuid())
+  positionId String
+  position   Position @relation(fields: [positionId], references: [id])
+  productId  String?
+  product    Product? @relation(fields: [productId], references: [id])
+  action     String   // ALOCAÇÃO | REMOÇÃO | TRANSFERÊNCIA | EDIÇÃO | BLOQUEIO
+  fromCode   String?  // posição de origem (transferência)
+  toCode     String?  // posição de destino (transferência)
+  qty        Int?
+  user       String   @default("Douglas")
+  createdAt  DateTime @default(now())
+}

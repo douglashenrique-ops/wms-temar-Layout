@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #1e40af;
+  --sidebar: #0f172a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* Map wrapper */
+#map-scroll {
+  overflow: auto;
+  flex: 1;
+  background: #e8edf5;
+  position: relative;
+}
+
+/* Position cell drag states */
+.wpos-cell {
+  cursor: pointer;
+  transition: filter 0.1s, opacity 0.15s;
+}
+.wpos-cell:hover { filter: brightness(0.88); }
+.wpos-cell.dragging { opacity: 0.4; cursor: grabbing; }
+.wpos-cell.drag-over rect { stroke-width: 2.5 !important; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(60px);
+  background: #1e293b;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  z-index: 9999;
+  opacity: 0;
+  transition: all 0.25s;
+  pointer-events: none;
+}
+.toast.show {
+  transform: translateX(-50%);
+  opacity: 1;
+}
+.toast.ok  { background: #16a34a; }
+.toast.err { background: #dc2626; }
