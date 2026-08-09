@@ -128,7 +128,7 @@ export default function WarehouseMap({ positions, heatMode, selected, onSelect, 
               className="wpos-cell"
               style={{ cursor:'pointer', opacity: isDrag ? 0.3 : 1 }}
               onClick={() => onSelect(p)}
-              draggable
+              {...({draggable: hasProduct} as any)}
               onDragStart={e => {
                 if (!hasProduct) { e.preventDefault(); return }
                 e.dataTransfer.setData('text/plain', p.code)
