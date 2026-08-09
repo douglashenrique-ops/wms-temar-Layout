@@ -12,7 +12,7 @@ export async function GET() {
   const stored    = positions.reduce((a, p) => a + p.qty, 0)
 
   // By zone
-  const zones = [...new Set(positions.map(p => p.zone))]
+  const zones = Array.from(new Set(positions.map(p => p.zone)))
   const byZone = zones.map(zone => {
     const zp = positions.filter(p => p.zone === zone)
     return {
@@ -25,7 +25,7 @@ export async function GET() {
   }).sort((a, b) => b.total - a.total)
 
   // By packaging
-  const pkgs = [...new Set(positions.map(p => p.packaging))]
+  const pkgs = Array.from(new Set(positions.map(p => p.packaging)))
   const byPackaging = pkgs.map(pkg => {
     const pp = positions.filter(p => p.packaging === pkg)
     return {
@@ -38,7 +38,7 @@ export async function GET() {
 
   // By product type
   const occupied_pos = positions.filter(p => p.product)
-  const types = [...new Set(occupied_pos.map(p => p.product!.type))]
+  const types = Array.from(new Set(occupied_pos.map(p => p.product!.type)))
   const byType = types.map(type => {
     const tp = occupied_pos.filter(p => p.product!.type === type)
     return {
@@ -49,7 +49,7 @@ export async function GET() {
   }).sort((a, b) => b.pallets - a.pallets)
 
   // Top products
-  const skus = [...new Set(occupied_pos.map(p => p.product!.sku))]
+  const skus = Array.from(new Set(occupied_pos.map(p => p.product!.sku)))
   const topProducts = skus.map(sku => {
     const sp = occupied_pos.filter(p => p.product!.sku === sku)
     return {
