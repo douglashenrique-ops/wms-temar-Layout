@@ -7,6 +7,7 @@ import FilterBar from '@/components/FilterBar'
 import WarehouseMap from '@/components/WarehouseMap'
 import DetailPanel from '@/components/DetailPanel'
 import ImportModal from '@/components/ImportModal'
+import AnalyticsBar from '@/components/AnalyticsBar'
 
 export default function Home() {
   const [positions, setPositions]   = useState<Position[]>([])
@@ -231,16 +232,19 @@ export default function Home() {
           </div>
 
           {/* LEGEND */}
-          <div style={{ display:'flex', alignItems:'center', gap:12, padding:'5px 16px', background:'#fff', borderTop:'1px solid #e2e8f0', fontSize:'0.71rem', flexShrink:0 }}>
+          <div style={{ display:'flex', alignItems:'center', gap:12, padding:'4px 16px', background:'#f8fafc', borderTop:'1px solid #e2e8f0', fontSize:'0.68rem', flexShrink:0 }}>
             <strong style={{color:'#64748b',marginRight:4}}>Status:</strong>
             {[['#16a34a','#dcfce7','Livre'],['#d97706','#fef9c3','Parc. Ocupado'],['#dc2626','#fee2e2','Lotado'],['#dc2626','#fecaca','Bloqueado']].map(([stroke,fill,lbl]) => (
               <span key={lbl} style={{display:'flex',alignItems:'center',gap:4}}>
-                <span style={{width:12,height:12,borderRadius:3,background:fill,border:`1.5px solid ${stroke}`,display:'inline-block'}} />
+                <span style={{width:10,height:10,borderRadius:2,background:fill,border:`1.5px solid ${stroke}`,display:'inline-block'}} />
                 <span style={{color:stroke}}>{lbl}</span>
               </span>
             ))}
             <span style={{marginLeft:'auto',color:'#94a3b8'}}>Arraste para transferir · Clique para editar</span>
           </div>
+
+          {/* ANALYTICS BAR */}
+          <AnalyticsBar analytics={analytics} />
         </div>
       </div>
 
