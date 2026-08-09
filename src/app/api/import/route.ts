@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 
+export const dynamic = 'force-dynamic'
+
 // POST /api/import — CSV body: ENDEREÇO,PRODUTO,SKU,EMBALAGEM,TIPO,QTDE
 export async function POST(req: NextRequest) {
   const text = await req.text()
